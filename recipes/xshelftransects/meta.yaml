@@ -1,0 +1,51 @@
+{% set version = "0.1.1" %}
+
+package:
+  name: xshelftransects
+  version: {{ version }}
+
+source:
+  url: https://pypi.org/packages/source/x/xshelftransects/xshelftransects-{{ version }}.tar.gz
+  sha256: 3e48bca268a27352221ec5b4875abe5ea390c409ea31886bdeb8f36016bcfc21
+
+build:
+  noarch: python
+  script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+  number: 0
+
+requirements:
+  host:
+    - python >=3.11
+    - poetry-core
+    - pip
+  run:
+    - python >=3.11
+    - xarray
+    - pyarrow <=19.0.0
+    - intake-geopandas >=0.4.0,<0.5.0
+    - intake >=2.0.8,<3.0.0
+    - requests >=2.32.5,<3.0.0
+    - intake-xarray >=2.0.0,<3.0.0
+    - intake-esm >=2025.12.12,<2026.0.0
+    - cartopy
+    - contourpy
+    - pyproj <3.7
+    - netcdf4 <1.7.3
+    - scipy <=1.16.0
+
+test:
+  imports:
+    - xshelftransects
+  commands:
+    - pip check
+  requires:
+    - pip
+
+about:
+  summary: ''
+  license: ''
+  license_file: PLEASE_ADD_LICENSE_FILE
+
+extra:
+  recipe-maintainers:
+    - anthony-meza
